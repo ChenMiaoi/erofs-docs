@@ -1,4 +1,5 @@
 # Configuration file for the Sphinx documentation builder.
+import os
 
 # -- Project information
 
@@ -25,10 +26,24 @@ myst_enable_extensions = ["colon_fence"]
 myst_heading_anchors = 3
 
 templates_path = ['_templates']
+html_context = {
+    "language_switcher_mode": os.environ.get(
+        "LANGUAGE_SWITCHER_MODE", "side_by_side"
+    ),
+}
+
+# -- Internationalization
+
+language = 'en'
+locale_dirs = ['_locale']
+gettext_uuid = True
+gettext_location = True
+gettext_compact = False
 
 # -- Options for HTML output
 
 html_static_path = ["_static"]
+html_css_files = ["language-labels.css"]
 
 html_theme = 'sphinx_book_theme'
 #html_theme = 'sphinx_rtd_theme'
